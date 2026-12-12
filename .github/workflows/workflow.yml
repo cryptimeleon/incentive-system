@@ -1,6 +1,9 @@
 name: Default workflow
 on:
   push:
+    paths-ignore:
+      - 'mock-web/**'
+      - '.github/workflows/mock-web.yml'
   pull_request:
   schedule:
     - cron: '00 00 * * *'

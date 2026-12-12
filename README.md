@@ -13,6 +13,10 @@ to learn more about the basic ideas of this project.
 
 We developed this project at Paderborn University within the transfer project _T2_ of the _CRC 901 – On-The-Fly Computing_.
 
+## Standalone web demo
+
+The [mock-web project](mock-web/) recreates the web interface with fixed sample data. Serve the built files from the `mock-web` branch without Docker, the Android app, or backend services.
+
 ## Walkthrough
 
 We provide a walkthrough of a user's view of the system during a shopping:

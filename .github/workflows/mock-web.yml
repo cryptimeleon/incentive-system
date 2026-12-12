@@ -1,0 +1,52 @@
+name: Publish standalone demo
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'mock-web/**'
+      - '.github/workflows/mock-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-mock-web
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mock-web/package-lock.json
+      - name: Build static site
+        working-directory: mock-web
+        run: |
+          npm ci
+          npm run build
+      - name: Publish only the contents of dist
+        shell: bash
+        run: |
+          test -s mock-web/dist/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Use dist as the root tree, with only previous deployments as ancestors.
+          git add --force -- mock-web/dist
+          tree=$(git write-tree --prefix=mock-web/dist/)
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/mock-web; then
+            if [[ "$tree" == "$(git rev-parse 'origin/mock-web^{tree}')" ]]; then
+              echo "Static site unchanged"
+              exit 0
+            fi
+            parent=(-p origin/mock-web)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Build demo from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/mock-web"
