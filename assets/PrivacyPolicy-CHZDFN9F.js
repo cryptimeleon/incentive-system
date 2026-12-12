@@ -1,0 +1,1 @@
+import{l as e,m as t,o as n,r}from"./index-DPCZxuYQ.js";var i={},a={class:`prose max-w-prose`};function o(r,i){return t(),e(`div`,a,[...i[0]||=[n(`h1`,null,`Privacy Policy`,-1)]])}var s=r(i,[[`render`,o]]);export{s as default};
