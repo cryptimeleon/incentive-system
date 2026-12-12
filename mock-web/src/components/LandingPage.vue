@@ -13,7 +13,6 @@
         <h2>Explore the demo</h2>
         <ul>
             <li>Watch the animations on the <router-link to="/about">About page</router-link>.</li>
-            <li>Browse <router-link to="/shopping-items">products and barcodes</router-link>.</li>
             <li>Compare <router-link to="/store-frontend">Store One</router-link> and
                 <router-link to="/store-two-frontend">Store Two</router-link> to see what happens when a shopper spends the same token twice.</li>
             <li>See the registration coupons in the <router-link to="/provider-frontend">provider view</router-link>.</li>

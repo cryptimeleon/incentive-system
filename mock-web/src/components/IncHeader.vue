@@ -57,13 +57,6 @@
             </span>
           </router-link>
         </li>
-        <li>
-          <router-link to="/shopping-items">
-            <span class="text-white hover:text-gray-200">
-              Shopping Items
-            </span>
-          </router-link>
-        </li>
       </ul>
     </nav>
   </div>
