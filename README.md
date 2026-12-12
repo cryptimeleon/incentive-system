@@ -11,6 +11,10 @@ paying in the app, and showing a QR code as proof of payment upon leaving the st
 
 See [https://incentimeleon.cryptimeleon.org](https://incentimeleon.cryptimeleon.org) for more details.
 
+## Standalone web demo
+
+The [mock-web project](mock-web/) recreates the web interface with fixed sample data. Serve the built files from the `mock-web` branch without Docker, the Android app, or backend services.
+
 ## Walkthrough
 
 We provide a walkthrough of a user's view of the system during a shopping:
